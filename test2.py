@@ -16,10 +16,10 @@
 # a = input("enter your name:")
 # print(a)
 
-from ast import comprehension
+# from ast import comprehension
 
 
-a = "python"
+# a = "python"
 # print(a[-1])
 # f_name = "rita"
 # l_name ="singha"
@@ -184,7 +184,7 @@ a = "python"
     
 # a = lambda x, y: x + y
 # print(a(23, 30))
-a = [1,2,3,4,5]
+# a = [1,2,3,4,5]
 # map = list(map(lambda x : x*x, a))
 # filter = list(filter(lambda x : x % 2 == 0, a))
 # print(filter)
@@ -333,16 +333,124 @@ a = [1,2,3,4,5]
 # d1 = User("test")
 # print(d1.bark())
 
- 
-numbers = [1,2,3,4]
-
-number=[
-    i*2
-    for i in numbers if i %2==0
+# text = "super"
+# # result = text[::-1]
+# # print(result)
+# result=""
+# for i in text:
+#     result = i + result
     
-]
-
-print(number)
+# print(result, i + result)    
 
 
-    
+# numbers =[1,2,3,4,5,6,7]
+# sorts = sorted(numbers)
+# result = sorts[len(sorts) - 2]
+# print(result)
+
+# numbers =[1,2,3,3,4,4,5,6,7]
+# data =  sorted(set(numbers))
+# print(data)
+
+# text ="tester"
+# obj={}
+# for i in text:
+#     if  i in obj:
+#         obj[i] += 1
+#     else:
+#         obj[i] =1
+# print(obj)       
+
+
+# def isPalidrome(text):
+#     strNum = str(text)
+#     lenth = len(strNum)
+
+#     for i in range(lenth // 2):
+#         if strNum[i] != strNum[lenth - 1 - i]:
+#             return False
+
+#     return True
+
+# print(isPalidrome("text"))
+
+
+# numbers = [1, 2, 3, 5, 6, 7]
+
+# n = len(numbers) + 1
+# expected_sum = n *(n + 1) // 2
+# actual_sum = sum(numbers)
+# result = expected_sum - actual_sum
+# print(result)
+
+
+
+
+# employees = [
+#     {"name": "Rahul", "salary": 30000},
+#     {"name": "Amit", "salary": 50000},
+#     {"name": "John", "salary": 40000},
+#     {"name": "David", "salary": 60000}
+# ]
+
+
+# result= sorted(
+#     employees,
+#     key=lambda emp:emp["salary"],
+#     reverse=True
+# )
+
+# print(result)
+
+
+# def isPrime(num):
+#     if num<= 1:
+#         return False
+#     for  i in range(2, num):
+#         if num % i == 0:
+#             return False
+#     return True 
+
+# for num in range(1, 100):
+#     if isPrime(num):
+#      print(num)
+
+
+
+
+
+# arr1 = [1,2,3,4]
+# arr2 = [1,4,5,6]
+
+# result = list(filter(lambda x:x in arr1, arr2))
+# print(result)
+
+
+# dict1 = {"a": 10, "b": 20, "c": 30}
+# dict2 = {"b": 40, "c": 50, "d": 60}
+
+# result ={**dict1, **dict2}
+# print(result)
+
+
+# from functools import reduce
+
+# arr1 = [1, 2, [1, 3]]
+# result = reduce(lambda acc, it: acc + (it if isinstance(it, list) else[it]), arr1, [])
+# add = reduce(lambda acc, it: acc + it, result)
+# print(add)
+
+
+
+# numbers = [1,2,2,2,3,4,5,6,7]
+# seen = set()
+# duplicate= set()
+
+# for num  in numbers:
+#     if num in seen:
+#         duplicate.add(num)
+#     else:
+#         seen.add(num)
+# print(list(duplicate))
+
+

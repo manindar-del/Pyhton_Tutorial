@@ -1820,7 +1820,8 @@ result = Noneif result is None:    print("No value")
 A lambda is a small anonymous function.
 
 ```
-square = lambda x: x * xprint(square(5))  # 25
+square = lambda x: x * x
+print(square(5))  # 25
 ```
 
 ### **14. What is exception handling?**
@@ -1828,7 +1829,10 @@ square = lambda x: x * xprint(square(5))  # 25
 It handles runtime errors without unexpectedly terminating the program.
 
 ```
-try:    result = 10 / 0except ZeroDivisionError:    print("Cannot divide by zero")finally:    print("Execution completed")
+try:    result = 10 / 0
+except ZeroDivisionError:    
+print("Cannot divide by zero")
+finally:    print("Execution completed")
 ```
 
 ### **15. What is the difference between&#x20;**`sort()`**&#x20;and&#x20;**`sorted()`**?**
@@ -1836,7 +1840,12 @@ try:    result = 10 / 0except ZeroDivisionError:    print("Cannot divide by zero
 `sort()` modifies a list in place. `sorted()` returns a new sorted list and works with other iterables too.
 
 ```
-numbers = [5, 2, 8, 1]result = sorted(numbers)print(result)   # [1, 2, 5, 8]print(numbers)  # [5, 2, 8, 1]numbers.sort()print(numbers)  # [1, 2, 5, 8]
+numbers = [5, 2, 8, 1]
+result = sorted(numbers)
+print(result)   # [1, 2, 5, 8]
+print(numbers)  # [5, 2, 8, 1]
+numbers.sort()
+print(numbers)  # [1, 2, 5, 8]
 ```
 
 ## **Level 2: Python Functions and OOP (Questions 16–30)**
@@ -1904,8 +1913,16 @@ A subclass provides its own implementation of a method inherited from a parent c
 ### **Practical OOP example**
 
 ```
-class Employee:    def __init__(self, emp_id, name):        self.emp_id = emp_id        self.name = name    def display(self):        return f"{self.emp_id} - {self.name}"emp = Employee(101, "Mujtoba")print(emp.display())
+class Employee:    
+def __init__(self, emp_id, name):        
+self.emp_id = emp_id        
+self.name = name    
+def display(self):        
+return f"{self.emp_id} - {self.name}"
+emp = Employee(101, "Mujtoba")
+print(emp.display())
 ```
+
 
 Output:
 
@@ -1948,7 +1965,10 @@ These questions are especially relevant for Python backend development.
 | 46  | What is FastAPI?                                         | A Python web framework for building APIs with type hints.                                                                      |
 | 47  | FastAPI vs Flask?                                        | FastAPI includes type-driven validation and automatic API documentation; Flask is a lightweight general-purpose web framework. |
 | 48  | What is Pydantic?                                        | A library for validating and parsing data using Python type annotations.                                                       |
-| 49  | What is Uvicorn?                                         | An ASGI web server commonly used with FastAPI.                                                                                 |
+| 49  | What is Uvicorn?                                           A high-performance ASGI server for Python.                                     
+                                                                     
+                                                                     
+                                                                | 50 - An ASGI web server commonly used with FastAPI.                                                                                 |
 | 50  | What is ASGI?                                            | Asynchronous Server Gateway Interface, a standard for Python web applications.                                                 |
 | 51  | What is dependency injection?                            | Providing required dependencies to functions instead of creating them directly inside each function.                           |
 | 52  | What is SQLAlchemy?                                      | A Python SQL toolkit and ORM library.                                                                                          |
@@ -1964,7 +1984,26 @@ These questions are especially relevant for Python backend development.
 ### **Practical FastAPI interview example**
 
 ```
-from fastapi import FastAPI, HTTPExceptionfrom pydantic import BaseModelapp = FastAPI()class Employee(BaseModel):    id: int    name: str    salary: floatemployees = {}@app.post("/employees", status_code=201)def create_employee(employee: Employee):    if employee.id in employees:        raise HTTPException(            status_code=409,            detail="Employee already exists"        )    employees[employee.id] = employee    return employee@app.get("/employees/{emp_id}")def get_employee(emp_id: int):    if emp_id not in employees:        raise HTTPException(            status_code=404,            detail="Employee not found"
+from fastapi import FastAPI, 
+HTTPExceptionfrom pydantic 
+import BaseModelapp = FastAPI()class Employee(BaseModel):    
+id: int    
+name: str    
+salary: floatemployees = {}
+@app.post("/employees", status_code=201)
+def create_employee(employee: Employee):    
+if employee.id in employees:        
+raise HTTPException(            
+    status_code=409,            
+    detail="Employee already exists"        
+    )   
+     employees[employee.id] = employee    
+     return employee@app.get("/employees/{emp_id}")def get_employee(emp_id: int):    
+     if emp_id not in employees:       
+      raise HTTPException(           
+         status_code=404,            
+         detail="Employee not found"
+      )
 ```
 
 This example stores data in memory for learning purposes; a production application should use persistent storage.
