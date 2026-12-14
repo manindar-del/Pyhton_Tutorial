@@ -2008,6 +2008,8 @@ raise HTTPException(
 
 This example stores data in memory for learning purposes; a production application should use persistent storage.
 
+# In FastAPI, we generally use Schemas for API communication and Models for database communication.
+
 ## **Python Coding Interview Questions**
 
 Practice these 15 questions because interviewers frequently ask you to write and explain code.

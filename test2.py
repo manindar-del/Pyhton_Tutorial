@@ -453,4 +453,23 @@
 #         seen.add(num)
 # print(list(duplicate))
 
+#  polymhorphism
 
+
+# class Animal:
+#     def speak(self):
+#         return "speak some"
+# class Tiger(Animal):
+#     def speak(self):
+#         return"speak loudly"   
+
+          
+      
+# a =[Animal(),Tiger()]
+# for i in a:
+#     print(f"{i.speak()} Polymorphism")  #  polymhorphism means:- one method name , different behaviours
+
+# print(Tiger().speak())
+
+
+        
