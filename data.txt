@@ -1,1 +1,622 @@
 hello world
+
+
+# **Python + PostgreSQL REST API Project Setup**
+
+Let's create a simple Python backend project using **FastAPI and PostgreSQL** to fetch employee data from a database.
+
+Since you already work with Java Spring Boot, you can easily understand FastAPI by comparing both frameworks.
+
+## **1. Technology stack**
+
+| Technology | Purpose                                    |
+| ---------- | ------------------------------------------ |
+| Python     | Programming language                       |
+| FastAPI    | Create REST APIs                           |
+| PostgreSQL | Store data                                 |
+| SQLAlchemy | Connect Python with the database using ORM |
+| Uvicorn    | Run the application                        |
+| Swagger    | Test REST APIs                             |
+
+## **2. Application flow**
+
+Client / Swagger
+
+FastAPI Controller
+
+Service
+
+Repository / SQLAlchemy
+
+&#x20;PostgreSQL
+
+We will create two GET APIs:
+
+| Method | Endpoint           | Purpose              |
+| ------ | ------------------ | -------------------- |
+| GET    | `/api/employees`   | Fetch all employees  |
+| GET    | `/api/employees/1` | Fetch employee by ID |
+
+## **3. Install required software**
+
+Install the following software on your Windows machine:
+
+- [Python](https://www.python.org/downloads/?utm_source=chatgpt.com)
+- [PostgreSQL](https://www.postgresql.org/download/windows/?utm_source=chatgpt.com)
+- [VS Code](https://code.visualstudio.com/?utm_source=chatgpt.com)
+
+Check Python installation using CMD:
+
+```bash
+python --version
+pip --version
+```
+
+## **4. Create Python project**
+
+Open the VS Code terminal.
+
+```bash
+mkdir employee-api
+cd employee-api
+```
+
+Create a virtual environment:
+
+```bash
+python -m venv venv
+```
+
+Activate the virtual environment in PowerShell:
+
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+**What is venv?**
+
+It keeps your project's Python libraries separate from other projects.
+
+## **5. Install dependencies**
+
+```bash
+pip install fastapi uvicorn sqlalchemy "psycopg[binary]" python-dotenv
+```
+
+| Dependency      | Similar to Spring Boot    |
+| --------------- | ------------------------- |
+| `fastapi`       | Spring Boot Starter Web   |
+| `uvicorn`       | Embedded Tomcat           |
+| `sqlalchemy`    | Hibernate / JPA           |
+| `psycopg`       | PostgreSQL JDBC Driver    |
+| `python-dotenv` | Environment configuration |
+
+Create `requirements.txt`:
+
+```bash
+pip freeze > requirements.txt
+```
+
+This file works similarly to the dependency section of `pom.xml`.
+
+## **6. Project folder structure**
+
+&#x20;**employee-api/**
+
+&#x20;**app/**
+
+\_\_init\_\_.py
+
+Python package
+
+main.py
+
+Application starting point
+
+database.py
+
+Database connection
+
+models.py
+
+Entity class
+
+schemas.py
+
+Response DTO
+
+repository.py
+
+Database queries
+
+service.py
+
+Business logic
+
+controller.py
+
+REST APIs
+
+.env
+
+Database configuration
+
+requirements.txt
+
+Dependencies
+
+.gitignore
+
+venv/
+
+## **7. Create PostgreSQL database**
+
+Open pgAdmin and create a database using the following query:
+
+```sql
+CREATE DATABASE employee_db;
+```
+
+Connect to `employee_db` and execute:
+
+```sql
+CREATE TABLE employee (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL,
+    department VARCHAR(100) NOT NULL
+);
+```
+
+Insert sample data:
+
+```sql
+INSERT INTO employee (name, email, department)
+VALUES
+('Rahul', 'rahul@example.com', 'IT'),
+('Amit', 'amit@example.com', 'HR'),
+('Priya', 'priya@example.com', 'Finance');
+```
+
+```sql
+SELECT * FROM employee;
+```
+
+**Database output:**
+
+| id | name  | email              | department |
+| -- | ----- | ------------------ | ---------- |
+| 1  | Rahul | rahul\@example.com | IT         |
+| 2  | Amit  | amit\@example.com  | HR         |
+| 3  | Priya | priya\@example.com | Finance    |
+
+## **8. Database configuration**
+
+### `.env`
+
+This file is similar to `application.properties` in Spring Boot.
+
+```properties
+DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=employee_db
+DB_USER=postgres
+DB_PASSWORD=your_password
+```
+
+Replace `your_password` with your PostgreSQL password.
+
+### `.gitignore`
+
+```gitignore
+venv/
+.env
+__pycache__/
+```
+
+This prevents your database password and unnecessary files from being committed to Git.
+
+## **9. Database connection**
+
+### `app/database.py`
+
+```python
+import os
+
+from dotenv import load_dotenv
+from sqlalchemy import create_engine, URL
+from sqlalchemy.orm import sessionmaker, DeclarativeBase
+
+load_dotenv()
+
+DATABASE_URL = URL.create(
+    drivername="postgresql+psycopg",
+    username=os.getenv("DB_USER"),
+    password=os.getenv("DB_PASSWORD"),
+    host=os.getenv("DB_HOST"),
+    port=int(os.getenv("DB_PORT", "5432")),
+    database=os.getenv("DB_NAME")
+)
+
+engine = create_engine(DATABASE_URL)
+
+SessionLocal = sessionmaker(bind=engine)
+
+
+class Base(DeclarativeBase):
+    pass
+
+
+def get_db():
+    db = SessionLocal()
+
+    try:
+        yield db
+    finally:
+        db.close()
+```
+
+SQLAlchemy supports PostgreSQL connections using the Psycopg driver. The `get_db()` function provides a database session and ensures it is closed after use.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://docs.sqlalchemy.org\&sz=32)
+
+SQLAlchemy 2.0 Documentation+1
+
+
+
+**Simple explanation:**
+
+| Code              | Meaning                         |
+| ----------------- | ------------------------------- |
+| `load_dotenv()`   | Read configuration from `.env`  |
+| `create_engine()` | Configure database connectivity |
+| `SessionLocal`    | Create database sessions        |
+| `Base`            | Parent class for all entities   |
+| `get_db()`        | Provide database session        |
+| `db.close()`      | Close database session          |
+
+## **10. Create entity class**
+
+### `app/models.py`
+
+```python
+from sqlalchemy import Column, Integer, String
+from app.database import Base
+
+
+class Employee(Base):
+
+    __tablename__ = "employee"
+
+    id = Column(Integer, primary_key=True)
+    name = Column(String(100), nullable=False)
+    email = Column(String(100), nullable=False)
+    department = Column(String(100), nullable=False)
+```
+
+This class maps the Python object to the PostgreSQL `employee` table.
+
+**Spring Boot comparison:**
+
+| Spring Boot | Python SQLAlchemy      |
+| ----------- | ---------------------- |
+| `@Entity`   | `class Employee(Base)` |
+| `@Table`    | `__tablename__`        |
+| `@Id`       | `primary_key=True`     |
+| `@Column`   | `Column()`             |
+
+## **11. Create response DTO**
+
+### `app/schemas.py`
+
+```python
+from pydantic import BaseModel, ConfigDict
+
+
+class EmployeeResponse(BaseModel):
+
+    id: int
+    name: str
+    email: str
+    department: str
+
+    model_config = ConfigDict(from_attributes=True)
+```
+
+**Purpose:** Define which fields will be returned in the API response.
+
+This is similar to a Response DTO or Java record in Spring Boot.
+
+## **12. Create repository**
+
+### `app/repository.py`
+
+```python
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+from app.models import Employee
+
+
+def find_all(db: Session):
+
+    return db.scalars(select(Employee)).all()
+
+
+def find_by_id(db: Session, employee_id: int):
+
+    return db.get(Employee, employee_id)
+```
+
+**Equivalent SQL queries:**
+
+`find_all()`:
+
+```sql
+SELECT * FROM employee;
+```
+
+`find_by_id()`:
+
+```sql
+SELECT * FROM employee WHERE id = 1;
+```
+
+This file works like `JpaRepository` in Spring Boot.
+
+## **13. Create service**
+
+### `app/service.py`
+
+```python
+from fastapi import HTTPException
+from sqlalchemy.orm import Session
+from app import repository
+
+
+def get_all_employees(db: Session):
+
+    return repository.find_all(db)
+
+
+def get_employee_by_id(db: Session, employee_id: int):
+
+    employee = repository.find_by_id(db, employee_id)
+
+    if employee is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Employee not found"
+        )
+
+    return employee
+```
+
+**Purpose:**
+
+- Call the repository.
+- Handle business logic.
+- Validate whether an employee exists.
+- Return an error if the employee is not found.
+
+## **14. Create REST controller**
+
+### `app/controller.py`
+
+```python
+from fastapi import APIRouter, Depends
+from sqlalchemy.orm import Session
+
+from app.database import get_db
+from app.schemas import EmployeeResponse
+from app import service
+
+router = APIRouter(
+    prefix="/api/employees",
+    tags=["Employee"]
+)
+
+
+@router.get("", response_model=list[EmployeeResponse])
+def get_employees(db: Session = Depends(get_db)):
+
+    return service.get_all_employees(db)
+
+
+@router.get("/{employee_id}", response_model=EmployeeResponse)
+def get_employee(
+    employee_id: int,
+    db: Session = Depends(get_db)
+):
+
+    return service.get_employee_by_id(db, employee_id)
+```
+
+**Spring Boot comparison:**
+
+| Spring Boot          | FastAPI            |
+| -------------------- | ------------------ |
+| `@RestController`    | `APIRouter`        |
+| `@RequestMapping`    | `prefix`           |
+| `@GetMapping`        | `@router.get()`    |
+| `@PathVariable`      | Function parameter |
+| Dependency injection | `Depends()`        |
+
+## **15. Create main application**
+
+### `app/main.py`
+
+```python
+from fastapi import FastAPI
+from app.controller import router
+
+app = FastAPI(
+    title="Employee API",
+    version="1.0"
+)
+
+app.include_router(router)
+```
+
+Create an empty file:
+
+```plaintext
+app/__init__.py
+```
+
+`main.py` is similar to your Spring Boot main application class.
+
+## **16. Run the application**
+
+Execute the following command from the project root:
+
+```bash
+uvicorn app.main:app --reload --port 8000
+```
+
+Expected console output:
+
+```plaintext
+INFO: Uvicorn running on http://127.0.0.1:8000
+INFO: Application startup complete.
+```
+
+| Parameter     | Meaning                                 |
+| ------------- | --------------------------------------- |
+| `app.main`    | Location of `main.py`                   |
+| `:app`        | FastAPI application object              |
+| `--reload`    | Restart automatically when code changes |
+| `--port 8000` | Application port number                 |
+
+## **17. Test API using Swagger**
+
+Open [http://localhost:8000/docs](http://localhost:8000/docs?utm_source=chatgpt.com).
+
+# **Employee API&#x20;**
+
+1.0
+
+Swagger UI — example preview
+
+**Employee**
+
+GET
+
+`/api/employees`
+
+Fetch all employees
+
+GET
+
+`/api/employees/{employee_id}`
+
+Fetch employee by ID
+
+### **API 1: Fetch all employees**
+
+```http
+GET http://localhost:8000/api/employees
+```
+
+Response: `200 OK`
+
+```json
+[
+    {
+        "id": 1,
+        "name": "Rahul",
+        "email": "rahul@example.com",
+        "department": "IT"
+    },
+    {
+        "id": 2,
+        "name": "Amit",
+        "email": "amit@example.com",
+        "department": "HR"
+    },
+    {
+        "id": 3,
+        "name": "Priya",
+        "email": "priya@example.com",
+        "department": "Finance"
+    }
+]
+```
+
+### **API 2: Fetch employee by ID**
+
+```http
+GET http://localhost:8000/api/employees/1
+```
+
+Response: `200 OK`
+
+```json
+{
+    "id": 1,
+    "name": "Rahul",
+    "email": "rahul@example.com",
+    "department": "IT"
+}
+```
+
+### **API 3: Test invalid employee ID**
+
+```http
+GET http://localhost:8000/api/employees/100
+```
+
+Response: `404 Not Found`
+
+```json
+{
+    "detail": "Employee not found"
+}
+```
+
+## **18. Complete execution flow**
+
+**Swagger / Postman**
+
+GET /api/employees/1
+
+**controller.py**
+
+get_employee()
+
+**service.py**
+
+get_employee_by_id()
+
+**repository.py**
+
+find_by_id()
+
+**PostgreSQL**
+
+Execute SELECT query
+
+**schemas.py**
+
+Convert entity to response DTO
+
+**JSON Response — 200 OK**
+
+## **19. Spring Boot vs Python FastAPI summary**
+
+| Spring Boot               | Python FastAPI     |
+| ------------------------- | ------------------ |
+| `pom.xml`                 | `requirements.txt` |
+| `application.properties`  | `.env`             |
+| `Application.java`        | `main.py`          |
+| `EmployeeEntity.java`     | `models.py`        |
+| `EmployeeResponse.java`   | `schemas.py`       |
+| `EmployeeRepository.java` | `repository.py`    |
+| `EmployeeService.java`    | `service.py`       |
+| `EmployeeController.java` | `controller.py`    |
+| Hibernate                 | SQLAlchemy         |
+| Maven                     | pip                |
+| Tomcat                    | Uvicorn            |
+
+**My recommendation:** Start with this simple layered architecture because it follows your existing Spring Boot knowledge.
+
+I have intentionally excluded JWT authentication, POST, PUT, DELETE, pagination, and other advanced features so you can concentrate on database connectivity and fetching data first. This is a local learning example and has not been executed against your PostgreSQL instance.
