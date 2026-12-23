@@ -1764,7 +1764,12 @@ Mutable objects can be changed after creation, but immutable objects cannot.
 ### **6. What is the difference between&#x20;**`append()`**&#x20;and&#x20;**`extend()`**?**
 
 ```
-a = [1, 2]a.append([3, 4])print(a)  # [1, 2, [3, 4]]b = [1, 2]b.extend([3, 4])print(b)  # [1, 2, 3, 4]
+a = [1, 2]a.append([3, 4])
+print(a)  # [1, 2, [3, 4]]
+
+b = [1, 2]
+b.extend([3, 4])
+print(b)  # [1, 2, 3, 4]
 ```
 
 `append()` adds one object; `extend()` adds elements from an iterable.
@@ -1790,7 +1795,9 @@ def employee(*args, **kwargs):    print(args)    print(kwargs)employee(101, "Rah
 It is a concise way to create a list.
 
 ```
-numbers = [1, 2, 3, 4, 5]squares = [n * n for n in numbers]print(squares)  # [1, 4, 9, 16, 25]
+numbers = [1, 2, 3, 4, 5]
+squares = [n * n for n in numbers]
+print(squares)  # [1, 4, 9, 16, 25]
 ```
 
 ### **10. What is slicing in Python?**
@@ -1798,7 +1805,8 @@ numbers = [1, 2, 3, 4, 5]squares = [n * n for n in numbers]print(squares)  # [1,
 Slicing extracts parts of a sequence.
 
 ```
-name = "Python"print(name[0:3])  # Pytprint(name[::-1]) # nohtyP
+name = "Python"print(name[0:3])
+  # Pytprint(name[::-1]) # nohtyP
 ```
 
 ### **11. What is&#x20;**`None`**&#x20;in Python?**
@@ -1919,7 +1927,7 @@ self.emp_id = emp_id
 self.name = name    
 def display(self):        
 return f"{self.emp_id} - {self.name}"
-emp = Employee(101, "Mujtoba")
+emp = Employee(101, "test")
 print(emp.display())
 ```
 
@@ -1927,7 +1935,7 @@ print(emp.display())
 Output:
 
 ```
-101 - Mujtoba
+101 - test
 ```
 
 ## **Level 3: Advanced Python (Questions 31–45)**
@@ -1953,7 +1961,14 @@ Output:
 ### **Example: async/await**
 
 ```
-import asyncioasync def fetch_employee():    await asyncio.sleep(1)    return {"id": 101, "name": "Rahul"}async def main():    employee = await fetch_employee()    print(employee)asyncio.run(main())
+import asyncioasync 
+def fetch_employee():    
+await asyncio.sleep(1)    
+return {"id": 101, "name": "Rahul"}
+async def main():    
+employee = await fetch_employee()    
+print(employee)
+asyncio.run(main())
 ```
 
 ## **Level 4: FastAPI and Backend Interview (Questions 46–60)**
@@ -1986,7 +2001,8 @@ These questions are especially relevant for Python backend development.
 ```
 from fastapi import FastAPI, 
 HTTPExceptionfrom pydantic 
-import BaseModelapp = FastAPI()class Employee(BaseModel):    
+import BaseModelapp = FastAPI()
+class Employee(BaseModel):    
 id: int    
 name: str    
 salary: floatemployees = {}
@@ -2099,3 +2115,569 @@ REST APIs, Pydantic, SQLAlchemy, PostgreSQL, authentication and validation.
 Solve coding problems, explain your code and practice backend scenarios.
 
 **Next step:** Start with the basic 15 questions, then practice coding without looking at the solutions. For a Python Backend Developer interview, pay particular attention to **OOP, decorators, generators, async/await, FastAPI, SQLAlchemy, and PostgreSQL**.
+
+
+
+
+
+
+
+
+
+
+
+
+# **How to Create a Python Project from Scratch**
+
+Since you are learning Python, Schemas, Models and FastAPI, let's create a simple **Employee Management API** from scratch using Windows and VS Code.
+
+We will use:
+
+- **Python** – Programming language
+- **FastAPI** – Backend framework
+- **Pydantic** – Schema and validation
+- **SQLAlchemy** – Database ORM
+- **SQLite** – Database
+- **Uvicorn** – Application server
+
+## **Step 1: Check Python installation**
+
+Open Windows CMD or the VS Code terminal.
+
+```
+python --version
+```
+
+Expected output (example):
+
+```
+Python 3.12.0
+```
+
+Check pip:
+
+```
+pip --version
+```
+
+If Python is not installed, download it from [python.org](https://www.python.org/downloads/?utm_source=chatgpt.com).
+
+During installation, select **Add Python to PATH**.
+
+## **Step 2: Create a project folder**
+
+```
+mkdir employee-management
+cd employee-management
+```
+
+Open the project in VS Code:
+
+```
+code .
+```
+
+This assumes VS Code is installed and its `code` command is available.
+
+## **Step 3: Create a virtual environment**
+
+```
+python -m venv venv
+```
+
+### **What is a virtual environment?**
+
+A virtual environment provides an isolated environment for each Python project to manage its dependencies separately.
+
+**Python Installation**
+
+**Project A**
+
+Virtual environment A
+
+FastAPI
+
+SQLAlchemy
+
+Pydantic
+
+**Project B**
+
+Virtual environment B
+
+Django
+
+Pandas
+
+NumPy
+
+Each project manages its own dependencies independently.
+
+## **Step 4: Activate the virtual environment**
+
+**Windows CMD:**
+
+```
+venv\Scripts\activate
+```
+
+**Windows PowerShell:**
+
+```
+.\venv\Scripts\Activate.ps1
+```
+
+After activation, your terminal will look something like this:
+
+```
+(venv) D:\employee-management>
+```
+
+The `(venv)` indicates that your virtual environment is active.
+
+To deactivate it:
+
+```
+deactivate
+```
+
+## **Step 5: Install project dependencies**
+
+```
+pip install fastapi uvicorn sqlalchemy pydantic
+```
+
+| Package    | Purpose                | Spring Boot equivalent         |
+| ---------- | ---------------------- | ------------------------------ |
+| FastAPI    | Create REST APIs       | Spring Web                     |
+| Uvicorn    | Run application server | Embedded Tomcat (similar role) |
+| SQLAlchemy | Database operations    | Hibernate / JPA                |
+| Pydantic   | Data validation        | Bean Validation / DTO          |
+
+Check installed packages:
+
+```
+pip list
+```
+
+## **Step 6: Create project folder structure**
+
+Create the following folders and files in VS Code.
+
+**employee-management**
+
+**venv**
+
+Virtual environment
+
+**app**
+
+Application source code
+
+\_\_init\_\_.py
+
+Python package
+
+main.py
+
+Application entry point
+
+database.py
+
+Database connection
+
+models.py
+
+Database entity
+
+schemas.py
+
+Request and response DTO
+
+services.py
+
+Business logic
+
+routers.py
+
+REST API endpoints
+
+**requirements.txt**
+
+Dependencies
+
+**.gitignore**
+
+### **Compare with Spring Boot project**
+
+| Spring Boot              | Python FastAPI                    |
+| ------------------------ | --------------------------------- |
+| `Application.java`       | `main.py`                         |
+| `application.properties` | Configuration files / `.env`      |
+| `entity`                 | `models.py`                       |
+| `dto`                    | `schemas.py`                      |
+| `controller`             | `routers.py`                      |
+| `service`                | `services.py`                     |
+| `repository`             | Database access layer             |
+| `pom.xml`                | `requirements.txt` (dependencies) |
+| Maven                    | pip (package installation)        |
+
+## **Step 7: Configure database connection**
+
+**File:&#x20;**`app/database.py`
+
+```
+from sqlalchemy import create_enginefrom sqlalchemy.orm import sessionmaker, declarative_baseDATABASE_URL = "sqlite:///./employee.db"engine = create_engine(    DATABASE_URL,    connect_args={"check_same_thread": False})SessionLocal = sessionmaker(    autocommit=False,    autoflush=False,    bind=engine)Base = declarative_base()def get_db():    db = SessionLocal()    try:        yield db    finally:        db.close()
+```
+
+| Code                 | Meaning                            |
+| -------------------- | ---------------------------------- |
+| `create_engine()`    | Configure database engine          |
+| `sessionmaker()`     | Configure database session factory |
+| `declarative_base()` | Create base class for entities     |
+| `get_db()`           | Provide database session           |
+| `yield`              | Provide session to API             |
+| `db.close()`         | Close database session             |
+
+We are using SQLite so you do not need to install PostgreSQL or SQL Server initially.
+
+## **Step 8: Create Model (Entity)**
+
+**File:&#x20;**`app/models.py`
+
+```
+from sqlalchemy import Column, Integer, Stringfrom app.database import Baseclass Employee(Base):    __tablename__ = "employees"    id = Column(Integer, primary_key=True)    name = Column(String(100), nullable=False)    email = Column(String(100), nullable=False)    age = Column(Integer, nullable=False)
+```
+
+This model represents the `employees` database table.
+
+**employees**
+
+| Column | Data type   | Constraint  |
+| ------ | ----------- | ----------- |
+| id     | Integer     | Primary key |
+| name   | String(100) | Not null    |
+| email  | String(100) | Not null    |
+| age    | Integer     | Not null    |
+
+**Model = Database Entity**
+
+## **Step 9: Create Schema (DTO)**
+
+**File:&#x20;**`app/schemas.py`
+
+```
+from pydantic import BaseModel, Field, ConfigDictclass EmployeeRequest(BaseModel):    name: str = Field(min_length=2, max_length=100)    email: str = Field(min_length=1, max_length=100)    age: int = Field(ge=18, le=60)class EmployeeResponse(BaseModel):    id: int    name: str    email: str    age: int    model_config = ConfigDict(from_attributes=True)
+```
+
+Here:
+
+- `EmployeeRequest` receives and validates incoming data.
+- `EmployeeResponse` defines the outgoing response.
+- `Field()` adds validation rules.
+- `ConfigDict(from_attributes=True)` allows conversion from SQLAlchemy objects.
+
+This basic example validates email length, not email format.
+
+**Schema = Request and Response DTO**
+
+## **Step 10: Create Service (Business Logic)**
+
+**File:&#x20;**`app/services.py`
+
+```
+from sqlalchemy.orm import Sessionfrom app.models import Employeefrom app.schemas import EmployeeRequestdef create_employee(request: EmployeeRequest, db: Session):    employee = Employee(        **request.model_dump()    )    db.add(employee)    db.commit()    db.refresh(employee)    return employeedef get_all_employees(db: Session):    return db.query(Employee).all()def get_employee_by_id(employee_id: int, db: Session):    return db.query(Employee).filter(        Employee.id == employee_id    ).first()
+```
+
+### **Understand important functions**
+
+| Function       | Purpose                                |
+| -------------- | -------------------------------------- |
+| `model_dump()` | Convert schema into dictionary         |
+| `**`           | Unpack dictionary values               |
+| `db.add()`     | Add object to session                  |
+| `db.commit()`  | Save changes into database             |
+| `db.refresh()` | Refresh object from database           |
+| `db.query()`   | Query database                         |
+| `all()`        | Return all matching records            |
+| `first()`      | Return first matching record or `None` |
+
+## **Step 11: Create Router (Controller)**
+
+**File:&#x20;**`app/routers.py`
+
+```
+from fastapi import APIRouter, Depends, HTTPExceptionfrom sqlalchemy.orm import Sessionfrom app.database import get_dbfrom app.schemas import EmployeeRequest, EmployeeResponsefrom app import servicesrouter = APIRouter(    prefix="/employees",    tags=["Employee"])@router.post("", response_model=EmployeeResponse, status_code=201)def create_employee(    request: EmployeeRequest,    db: Session = Depends(get_db)):    return services.create_employee(request, db)@router.get("", response_model=list[EmployeeResponse])def get_all_employees(    db: Session = Depends(get_db)):    return services.get_all_employees(db)@router.get("/{employee_id}", response_model=EmployeeResponse)def get_employee(    employee_id: int,    db: Session = Depends(get_db)):    employee = services.get_employee_by_id(employee_id, db)    if employee is None:        raise HTTPException(            status_code=404,            detail="Employee not found"        )    return employee
+```
+
+### **Spring Boot comparison**
+
+| FastAPI          | Spring Boot                      |
+| ---------------- | -------------------------------- |
+| `APIRouter()`    | `@RestController` (similar role) |
+| `prefix`         | `@RequestMapping`                |
+| `@router.post()` | `@PostMapping`                   |
+| `@router.get()`  | `@GetMapping`                    |
+| `Depends()`      | Dependency injection             |
+| `HTTPException`  | `ResponseStatusException`        |
+| `response_model` | Response DTO                     |
+
+## **Step 12: Create main application**
+
+**File:&#x20;**`app/main.py`
+
+```
+from fastapi import FastAPIfrom app.database import Base, enginefrom app.routers import routerBase.metadata.create_all(bind=engine)app = FastAPI(    title="Employee Management API",    version="1.0.0")app.include_router(router)@app.get("/")def home():    return {        "message": "Employee Management API is running"    }
+```
+
+Keep `app/__init__.py` empty.
+
+The `main.py` file is the starting point of your Python FastAPI application, similar to `Application.java` in Spring Boot.
+
+## **Step 13: Run the project**
+
+Run this command from the project root directory:
+
+```
+uvicorn app.main:app --reload
+```
+
+Expected terminal output:
+
+INFO: Uvicorn running on [http://127.0.0.1:8000](http://127.0.0.1:8000?utm_source=chatgpt.com)INFO: Started reloader processINFO: Started server processINFO: Waiting for application startup.INFO: Application startup complete.
+
+### **Understand the command**
+
+| Command    | Meaning                                 |
+| ---------- | --------------------------------------- |
+| `uvicorn`  | Application server                      |
+| `app.main` | Location of main.py module              |
+| `:app`     | FastAPI application object              |
+| `--reload` | Automatically restart when code changes |
+
+To stop the application, press `Ctrl + C`.
+
+To change the port:
+
+```
+uvicorn app.main:app --reload --port 8080
+```
+
+## **Step 14: Test your API using Swagger**
+
+Open the following URLs in your browser:
+
+| Page        | URL                                                                               |
+| ----------- | --------------------------------------------------------------------------------- |
+| Application | [http://localhost:8000](http://localhost:8000?utm_source=chatgpt.com)             |
+| Swagger UI  | [http://localhost:8000/docs](http://localhost:8000/docs?utm_source=chatgpt.com)   |
+| ReDoc       | [http://localhost:8000/redoc](http://localhost:8000/redoc?utm_source=chatgpt.com) |
+
+# **Employee Management API**
+
+1.0.0 · Swagger UI preview
+
+**Employee**
+
+**POST**
+
+**/employees**
+
+Create employee
+
+**GET**
+
+**/employees**
+
+Get all employees
+
+**GET**
+
+**/employees/{employee_id}**
+
+Get employee by ID
+
+Illustrative preview of the Swagger page generated by FastAPI.
+
+### **Create Employee API**
+
+**POST** `/employees`
+
+Request body:
+
+```
+{
+    "name": "Rahul",
+    "email": "rahul@gmail.com",
+    "age": 25
+}
+```
+
+Expected response:
+
+```
+{
+    "id": 1,
+    "name": "Rahul",
+    "email": "rahul@gmail.com",
+    "age": 25
+}
+```
+
+### **Get All Employees API**
+
+**GET** `/employees`
+
+Expected response:
+
+```
+[
+    {
+        "id": 1,
+        "name": "Rahul",
+        "email": "rahul@gmail.com",
+        "age": 25
+    }
+]
+```
+
+## **Step 15: Understand the complete project flow**
+
+**Frontend / Postman**
+
+Send JSON request
+
+**main.py**
+
+Application entry point
+
+**routers.py**
+
+Handle API request
+
+**schemas.py**
+
+Validate incoming data
+
+**services.py**
+
+Execute business logic
+
+**models.py**
+
+Map data to database table
+
+**database.py / SQLite**
+
+Store employee information
+
+Simplified request processing flow.
+
+## **Step 16: Generate requirements.txt**
+
+```
+pip freeze > requirements.txt
+```
+
+This file contains the installed project dependencies and their versions.
+
+When another developer downloads your project, they can install all dependencies using:
+
+```
+pip install -r requirements.txt
+```
+
+## **Step 17: Create .gitignore**
+
+**File:&#x20;**`.gitignore`
+
+```
+venv/
+__pycache__/
+*.pyc
+.env
+*.db
+.vscode/
+```
+
+This prevents unnecessary files, local databases and environment secrets from being pushed to GitLab.
+
+## **Your Python learning roadmap**
+
+**Python learning progress**
+
+0/30
+
+**Level 1 – Python Basics**
+
+Variables and data types
+
+List, Tuple, Set and Dictionary
+
+Conditions and loops
+
+Functions
+
+Exception handling
+
+**Level 2 – Python OOP**
+
+Class and Object
+
+Constructor and self
+
+Inheritance
+
+Polymorphism
+
+Encapsulation
+
+Abstraction
+
+**Level 3 – FastAPI**
+
+Project creation
+
+Virtual environment and pip
+
+Request and Response
+
+Schemas and Models
+
+Router and Service
+
+CRUD APIs
+
+Swagger testing
+
+**Level 4 – Database**
+
+SQLAlchemy ORM
+
+PostgreSQL / SQL Server connection
+
+Relationships
+
+Transactions
+
+Alembic migrations
+
+**Level 5 – Advanced Backend**
+
+JWT authentication
+
+Middleware
+
+Dependency injection
+
+Async and Await
+
+Logging and error handling
+
+Unit testing
+
+Docker deployment
+
+**Your next practical task:** Create this project, run it successfully, and test the three APIs using Swagger. After that, implement the Update Employee and Delete Employee APIs to complete the CRUD application.
+
+This example is intended for learning. It uses SQLite and synchronous database operations, and does not yet include authentication, duplicate email validation or production-level transaction error handling.

@@ -432,7 +432,6 @@
 # result ={**dict1, **dict2}
 # print(result)
 
-
 # from functools import reduce
 
 # arr1 = [1, 2, [1, 3]]
@@ -472,4 +471,117 @@
 # print(Tiger().speak())
 
 
+# array = ["flower","flew","flow"]
+
+# def commonWord(array):
+#     if len(array) == 0:
+#         return ""
+#     prefix = array[0]
+#     for i in range(1, len(array)):
+#         strD = array[i]
+#         j =0
+#         while j< len(prefix) and j < len(strD) and prefix[j] == strD[j]:
+#             j+=1
+#         prefix = str(prefix[0:j])
+
+#     return prefix
+
+# print(commonWord(array))
+
+
+# Abstraction
+# from abc import ABC , abstractclassmethod
+# class Animal(ABC):
+#     @abstractclassmethod
+#     def speak(self):
+#         pass
+
+# class Tiger(Animal):
+#     def speak(self):
+#         return "speak loudly"
+
+# class Cat(Animal):
+#     def speak(self):
+#         return "speak slowly"
+
+
+# print(Tiger().speak())
+# print(Cat().speak())
+     
+
+
+# class Animal:
+#     def __init__(self, emp_id, name):
+#         self.emp_id = emp_id
+#         self.name= name
         
+
+#     def data(self):
+#         return f"{self.emp_id} - {self.name}"
+
+# d1 = Animal(101, "test")
+# print(d1.data())
+        
+
+# async/ await
+# import asyncio
+
+# async def get_data():
+#     print("first")
+#     await asyncio.sleep(2)
+#     print("second")
+
+# async def dispaly():
+#     result = await get_data()
+#     print(result)
+  
+# asyncio.run(dispaly())         
+       
+
+
+# examples
+
+# student = {"name":"mak", "age": 20}
+# student["age"] = 30
+# student["city"] = "kolkata"
+# print(len(student), student["age"])
+
+#  intersection
+
+# a = {1, 2, 3}
+# b = {2, 3, 4}
+
+# result = a & b
+# print(result)
+
+# //enumeration
+
+# arr = [1,2,3]
+# result = list(enumerate(arr))
+# print(result)
+
+
+# /zip
+
+# arr1 = [1,2,3]
+# arr2 = [2,3,4]
+# result = list(zip(arr1,arr2))
+# print(result)
+
+
+# copy
+# a = [[1, 2], [3, 4]]
+# b = a.copy()
+# b[0][0] =100
+# print(b)
+
+# global function
+
+# x =10
+# def update():
+#     global x
+#     x += 5
+
+# update()
+# print(x)
+
