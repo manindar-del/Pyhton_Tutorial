@@ -334,6 +334,15 @@ This file works like `JpaRepository` in Spring Boot.
 
 ## **13. Create service**
 
+
+- Controller: Receives the request.
+- Service: Thinks and decides.
+- Repository: Talks to the database.
+- Model: Represents the database table.
+- Schema: Defines the API response format.
+
+
+
 ### `app/service.py`
 
 ```python
@@ -543,30 +552,13 @@ Response: `404 Not Found`
 ```
 
 ## **18. Complete execution flow**
-
 **Swagger / Postman**
 
-GET /api/employees/1
-
-**controller.py**
-
-get_employee()
-
-**service.py**
-
-get_employee_by_id()
-
-**repository.py**
-
-find_by_id()
-
-**PostgreSQL**
-
-Execute SELECT query
-
-**schemas.py**
-
-Convert entity to response DTO
+GET /api/employees/1   **controller.py**
+get_employee()    **service.py**
+get_employee_by_id()  *repository.py**
+find_by_id()    **PostgreSQL**  Execute SELECT query
+**schemas.py**  Convert entity to response DTO
 
 **JSON Response — 200 OK**
 
