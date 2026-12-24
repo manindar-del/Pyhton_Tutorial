@@ -105,48 +105,17 @@ This file works similarly to the dependency section of `pom.xml`.
 
 &#x20;**app/**
 
-\_\_init\_\_.py
-
-Python package
-
+__init__.py
 main.py
-
-Application starting point
-
 database.py
-
-Database connection
-
 models.py
-
-Entity class
-
 schemas.py
-
-Response DTO
-
 repository.py
-
-Database queries
-
 service.py
-
-Business logic
-
 controller.py
-
-REST APIs
-
 .env
-
-Database configuration
-
 requirements.txt
-
-Dependencies
-
 .gitignore
-
 venv/
 
 ## **7. Create PostgreSQL database**
