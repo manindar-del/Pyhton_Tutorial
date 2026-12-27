@@ -8,7 +8,7 @@ from app.models import Employee
 
 router = APIRouter(
     prefix="/api/employee",
-    tags=[Employee]
+    tags=["Employee"]
 )
 
 @router.get("", response_model=list[EmployeeResponse])
@@ -20,4 +20,6 @@ def get_employee(db:Session = Depends(get_db)):
 
 def get_employee_id(employee_id, db:Session = Depends(get_db)):
     return service.get_by_id(db, employee_id)
+
+
     

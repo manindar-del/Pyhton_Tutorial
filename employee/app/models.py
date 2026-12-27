@@ -6,7 +6,7 @@ from sqlalchemy import Column, String, Integer
 
 class Employee(Base):
 
-    __tablename__ ="employeeData"
+    __tablename__ ="employeedata"
 
     id = Column(Integer, primary_key=True)
     name = Column(String(100), nullable=False)
