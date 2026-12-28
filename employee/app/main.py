@@ -1,11 +1,12 @@
 from fastapi import FastAPI
-from app.controller import router
+from app.controller import router, auth_router
 
 app = FastAPI(
     title="Employee Management API",
     version="1.0"
 )
 
+app.include_router(auth_router)
 app.include_router(router)
 
 
