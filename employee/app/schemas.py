@@ -1,19 +1,34 @@
-from turtle import st
 from pydantic import BaseModel, ConfigDict
 
 class EmployeeResponse(BaseModel):
-     id:int
-     name:str
-     email:str
-     department:str
+    id:int
+    name:str
+    email:str
+    department:str
+    
+    model_config = ConfigDict(from_attributes=True)
 
-     model_config =  ConfigDict(from_attributes=True)
+
+class EmployeeCreate(BaseModel):
+    name:str
+    email:str
+    department:str
+
+    model_config = ConfigDict(from_attributes=True)
+
+
+class EmployeeRequest(BaseModel):
+    name:str
+    email:str
+    department:str
+    model_config = ConfigDict(from_attributes=True)
 class LoginRequest(BaseModel):
-    username: str
-    password: str
+    username:str
+    password:str
+
 class LoginResponse(BaseModel):
-    access_token: str
-    token_type: str = "bearer"
+    access_token:str
+    token_type:str="bearer"
 
+    model_config = ConfigDict(from_attributes=True)
 
-    model_config =  ConfigDict(from_attributes=True)
