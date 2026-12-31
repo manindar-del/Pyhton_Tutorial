@@ -29,9 +29,7 @@ def login(db:Session, username:str, password:str):
             detail="Invalid username or password"
         )
 
-
     access_token = create_access_token(user.username)
-
     return{
         "access_token": access_token,
         "token_type":"bearer"
@@ -56,7 +54,10 @@ def create_employee(db:Session, request:Employee):
         department=request.department
          
      )
-    return repository.save(db, employee)
+    repository.save(db, employee)
+    return{
+        "message":"Employee  successfully Add"
+        }
 
 
 def update_employee(db:Session, employee_id, request:Employee):
@@ -79,8 +80,12 @@ def update_employee(db:Session, employee_id, request:Employee):
     exists_employee.name = request.name
     exists_employee.email = request.email
     exists_employee.department = request.department
+    repository.save(db, exists_employee)
 
-    return repository.save(db, exists_employee)
+    return{
+        "message":"Employee Details successfully update",
+        "employee_id":employee_id
+    }
 
 
 def delete_employee(db:Session,employee_id:int):
