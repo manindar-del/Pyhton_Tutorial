@@ -3,7 +3,7 @@ from app import service
 from app.auth import verify_token
 from sqlalchemy.orm import Session
 from app.database import get_db
-from app.schemas import EmployeeCreate, EmployeeRequest, EmployeeResponse, LoginRequest, LoginResponse
+from app.schemas import EmployeeCreate, EmployeeDeleteResponse, EmployeeRequest, EmployeeResponse, LoginRequest, LoginResponse
 
 
 
@@ -49,6 +49,6 @@ def update_employee(employee_id, request:EmployeeRequest, db:Session = Depends(g
      
 # Delete Employee
 
-@router.delete("/{employee_id}", response_model=EmployeeResponse, status_code=status.HTTP_200_OK)
-def delete_employee(employee_id, db:Session = Depends(get_db)):
+@router.delete("/{employee_id}", response_model=EmployeeDeleteResponse, status_code=status.HTTP_200_OK)
+def delete_employee(employee_id:int, db:Session = Depends(get_db)):
      return service.delete_employee(db,employee_id)

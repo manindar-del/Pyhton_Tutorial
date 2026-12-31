@@ -22,6 +22,10 @@ class EmployeeRequest(BaseModel):
     email:str
     department:str
     model_config = ConfigDict(from_attributes=True)
+
+class EmployeeDeleteResponse(BaseModel):
+    message: str
+    employee_id: int
 class LoginRequest(BaseModel):
     username:str
     password:str

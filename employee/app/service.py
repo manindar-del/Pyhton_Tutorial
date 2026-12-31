@@ -1,5 +1,3 @@
-from email import message
-
 from sqlalchemy.orm import Session
 from app import repository
 from fastapi import HTTPException, status
@@ -85,7 +83,7 @@ def update_employee(db:Session, employee_id, request:Employee):
     return repository.save(db, exists_employee)
 
 
-def delete_employee(employee_id, db:Session):
+def delete_employee(db:Session,employee_id:int):
     exists_employee = repository.find_by_id(db, employee_id)
 
     if exists_employee is None:
@@ -95,6 +93,6 @@ def delete_employee(employee_id, db:Session):
         )
     repository.delete(db, exists_employee)
     return {
-        message:"Employee successfully deleted",
+        "message":"Employee successfully deleted",
         "employee_id":employee_id
     }
